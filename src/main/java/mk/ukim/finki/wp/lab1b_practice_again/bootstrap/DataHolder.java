@@ -15,11 +15,12 @@ public class DataHolder {
 
     @PostConstruct
     public void init(){
-        dishes.add(new Dish("1","Cordon Bleu","French",25));
-        dishes.add(new Dish("2", "Ramen", "Japanese", 15));
-        dishes.add(new Dish("3", "Tacos al Pastor", "Mexican", 12));
-        dishes.add(new Dish("4", "Butter Chicken", "Indian", 20));
-        dishes.add(new Dish("5", "Beef Wellington", "British", 30));
+        dishes.add(new Dish(1L,"1","Cordon Bleu","French",25));
+        dishes.add(new Dish(2L,"2","Ramen","Japanese",15));
+        dishes.add(new Dish(3L,"3","Tacos al Pastor","Mexican",12));
+        dishes.add(new Dish(4L,"4","Butter Chicken","Indian",20));
+        dishes.add(new Dish(5L,"5","Beef Wellington","British",30));
+
 
         chefs.add(new Chef(
                 1L,

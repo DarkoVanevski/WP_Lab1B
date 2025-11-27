@@ -18,4 +18,21 @@ public class InMemoryDishRepository implements DishRepository {
     public Optional<Dish> findByDishId(String dishId) {
         return DataHolder.dishes.stream().filter(dish -> dish.getDishId().equals(dishId)).findFirst();
     }
+
+    @Override
+    public Optional<Dish> findById(Long id) {
+        return DataHolder.dishes.stream().filter(dish -> dish.getId().equals(id)).findFirst();
+    }
+
+    @Override
+    public Dish save(Dish dish) {
+        DataHolder.dishes.removeIf(d -> d.getId() != null && d.getId().equals(dish.getId()));
+        DataHolder.dishes.add(dish);
+        return dish;
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        DataHolder.dishes.removeIf(dish -> id.equals(dish.getId()));
+    }
 }

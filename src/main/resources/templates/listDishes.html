@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="">
+<head>
+    <meta charset="UTF-8">
+    <title>All dishes</title>
+</head>
+<body>
+<h2>
+    All dishse
+</h2>
+
+<a href="dishes/dish-form"> Add new dish</a>
+
+<div th:if="${error}">
+    <p th:text="${error}" style="color: red"></p>
+</div>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <td>ID</td>
+        <td>DishId</td>
+        <td>Name</td>
+        <td>Cuisine</td>
+        <td>Preparation Time</td>
+        <td>Actions</td>
+    </tr>
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.dishId}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.cuisine}"></td>
+        <td th:text="${dish.preparationTime}"></td>
+        <td>
+            <a th:href="@{'/dishes/dish-form/' + ${dish.id}}">
+                <button>Edit</button>
+            </a>
+            <form th:action="@{'/dishes/delete/' + ${dish.id}}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
