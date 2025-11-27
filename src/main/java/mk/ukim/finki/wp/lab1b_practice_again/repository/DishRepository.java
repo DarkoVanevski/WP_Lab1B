@@ -1,0 +1,12 @@
+package mk.ukim.finki.wp.lab1b_practice_again.repository;
+
+import mk.ukim.finki.wp.lab1b_practice_again.model.Dish;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface DishRepository {
+    List<Dish> findAll();
+    Optional<Dish> findByDishId(String dishId);
+
+}
